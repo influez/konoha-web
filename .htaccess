@@ -1,0 +1,25 @@
+RewriteEngine On
+RewriteBase /konoha/
+
+# --- halaman publik ---------------------------------------------------
+RewriteRule ^index/?$            index.php         [L,QSA]
+RewriteRule ^berita/?$           berita.php        [L,QSA]
+RewriteRule ^berita-detail/?$    berita-detail.php [L,QSA]
+RewriteRule ^galeri/?$           galeri.php        [L,QSA]
+RewriteRule ^kontak/?$           kontak.php        [L,QSA]
+
+# --- halaman admin ----------------------------------------------------
+RewriteRule ^admin$              admin/index.php     [L,QSA]
+RewriteRule ^admin/$             admin/index.php     [L,QSA]
+RewriteRule ^admin/index/?$      admin/index.php     [L,QSA]
+RewriteRule ^admin/dashboard/?$  admin/dashboard.php [L,QSA]
+RewriteRule ^admin/download/?$   admin/download.php  [L,QSA]
+
+# --- berkas & folder yg diabaikan -------------------
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
